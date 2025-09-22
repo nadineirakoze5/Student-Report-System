@@ -38,11 +38,27 @@ public class Main {
         writer.close();
 
         System.out.println("\nData successfully written to Desktop file!");
+        System.out.println("\n");
+        System.out.println("So What We Can Read Is: ");
+        System.out.println("\n");
     }
-    catch(IOException e){
+    catch(Exception e){
+        System.out.println("There is An Error!");
+    }
 
-        e.printStackTrace();
+    try {
+        BufferedReader reader = new BufferedReader(new FileReader("C:\\Users\\User\\IdeaProjects\\myFile.txt"));
+
+        String line;
+
+        while ((line = reader.readLine()) != null){
+            System.out.println(line);
+        }
+        reader.close();
     }
+    catch(Exception e){
+        System.out.println("Something Went Wrong!");
+        }
         scanner.close();
     }
 }
